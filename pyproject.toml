@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trade_ranking"
+version = "0.1.0"
+description = "Swing trading ranking system using Moomoo API and LightGBM"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Antigravity", email = "antigravity@example.com" },
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "pandas",
+    "numpy",
+    "lightgbm",
+    "pyyaml",
+    "futu-api",  # Moomoo API
+    "scikit-learn", # Useful for metrics/splitting if needed
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "black",
+    "isort",
+    "mypy",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

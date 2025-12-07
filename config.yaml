@@ -1,0 +1,63 @@
+# Moomoo OpenD 設定
+moomoo:
+  host: "127.0.0.1"
+  port: 11111
+  pwd_unlock: "123456" # 注意: 本番環境では安全に管理し、可能なら環境変数を使用してください
+  markets: ["US"] # 取得対象市場
+
+# プロジェクト設定
+project:
+  mode: "mock" # "real" or "mock"
+  data_dir: "./data"
+  raw_data_subdir: "raw" # data_dir/raw
+  processed_data_subdir: "processed" # data_dir/processed
+  models_dir: "./models"
+  outputs_dir: "./outputs"
+  start_date: "2018-01-01" # データ取得開始日
+
+# 特徴量エンジニアリング設定
+features:
+  returns: [1, 5, 20]     # リターン計算期間（日）
+  ma: [5, 20, 60]         # 移動平均期間（日）
+  volatility_window: 20   # ボラティリティ計算期間
+# Moomoo OpenD 設定
+moomoo:
+  host: "127.0.0.1"
+  port: 11111
+  pwd_unlock: "123456" # 注意: 本番環境では安全に管理し、可能なら環境変数を使用してください
+  markets: ["US"] # 取得対象市場
+
+# プロジェクト設定
+project:
+  mode: "mock" # "real" or "mock"
+  data_dir: "./data"
+  raw_data_subdir: "raw" # data_dir/raw
+  processed_data_subdir: "processed" # data_dir/processed
+  models_dir: "./models"
+  outputs_dir: "./outputs"
+  start_date: "2018-01-01" # データ取得開始日
+
+# 特徴量エンジニアリング設定
+features:
+  returns: [1, 5, 20]     # リターン計算期間（日）
+  ma: [5, 20, 60]         # 移動平均期間（日）
+  volatility_window: 20   # ボラティリティ計算期間
+  target_horizon: 5       # 予測ターゲット（5営業日後リターン）
+
+# モデルハイパーパラメータ
+model:
+  type: "lgbm_ranker"
+  params:
+    objective: "regression"
+    metric: "rmse"
+    boosting_type: "gbdt"
+    n_estimators: 100
+    learning_rate: 0.05
+    num_leaves: 31
+
+# バックテスト設定
+backtest:
+  top_k: 5
+  transaction_cost: 0.001 # 0.1%
+  initial_capital: 1000000
+
